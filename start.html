@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMarket - Quick Start</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 3rem;
+            max-width: 600px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #e83e8c;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+        
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        a {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #e83e8c, #007bff);
+            color: white;
+            box-shadow: 0 8px 20px rgba(232, 62, 140, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(232, 62, 140, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #007bff;
+            border: 2px solid #007bff;
+        }
+        
+        .btn-secondary:hover {
+            background: #007bff;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .features {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            text-align: left;
+        }
+        
+        .features h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .features ul {
+            list-style: none;
+            color: #666;
+        }
+        
+        .features li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .footer {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ddd;
+            color: #999;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🚗</div>
+        <h1>AutoMarket</h1>
+        <p>A modern, fully-functional car marketplace website with realistic features and data</p>
+        
+        <div class="button-group">
+            <a href="index.html" class="btn-primary">Browse Cars</a>
+            <a href="README.md" class="btn-secondary">📖 Documentation</a>
+        </div>
+        
+        <div class="features">
+            <h3>✨ Key Features</h3>
+            <ul>
+                <li>12 realistic cars with detailed specs</li>
+                <li>Advanced search and filtering system</li>
+                <li>Responsive design (desktop, tablet, mobile)</li>
+                <li>Dark / Light mode toggle</li>
+                <li>Car details page with image gallery</li>
+                <li>Featured cars carousel</li>
+                <li>Customer reviews section</li>
+                <li>FAQ accordion</li>
+                <li>Smooth animations and transitions</li>
+                <li>Mobile-friendly hamburger menu</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>Built with HTML5, CSS3 & Vanilla JavaScript</p>
+            <p>© 2024 AutoMarket. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

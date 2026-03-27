@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMarket - Find Your Dream Car</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <i class="fas fa-car"></i>
+                <span>AutoMarket</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#cars" class="nav-link">Cars</a></li>
+                <li><a href="#sell" class="nav-link">Sell Your Car</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="navbar-right">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search cars..." id="navbar-search">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="account-btn">
+                    <i class="fas fa-user-circle"></i>
+                </button>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Find Your Dream Car</h1>
+            <p class="hero-subtitle">Discover thousands of cars from trusted sellers</p>
+            
+            <form class="advanced-search-form" id="search-form">
+                <div class="search-group">
+                    <label>Brand</label>
+                    <select id="brand-filter">
+                        <option value="">All Brands</option>
+                        <option value="Toyota">Toyota</option>
+                        <option value="BMW">BMW</option>
+                        <option value="Mercedes">Mercedes</option>
+                        <option value="Audi">Audi</option>
+                        <option value="Honda">Honda</option>
+                        <option value="Volkswagen">Volkswagen</option>
+                    </select>
+                </div>
+
+                <div class="search-group">
+                    <label>Price Range: $<span id="price-display">5000</span> - $<span id="price-max-display">100000</span></label>
+                    <div class="price-range-container">
+                        <input type="range" id="price-min" min="5000" max="100000" value="5000" step="1000">
+                        <input type="range" id="price-max" min="5000" max="100000" value="100000" step="1000">
+                    </div>
+                </div>
+
+                <div class="search-group">
+                    <label>Year</label>
+                    <select id="year-filter">
+                        <option value="">All Years</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                        <option value="2018">2018</option>
+                        <option value="2015-2017">2015-2017</option>
+                    </select>
+                </div>
+
+                <div class="search-group">
+                    <label>Fuel Type</label>
+                    <select id="fuel-filter">
+                        <option value="">All Fuel Types</option>
+                        <option value="Petrol">Petrol</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Electric">Electric</option>
+                        <option value="Hybrid">Hybrid</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="search-btn">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Featured Cars Carousel -->
+    <section class="featured-cars">
+        <div class="container">
+            <h2>Featured Cars</h2>
+            <div class="carousel">
+                <div class="carousel-inner" id="carousel">
+                    <!-- Carousel items will be populated by JS -->
+                </div>
+                <button class="carousel-prev" id="carousel-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-next" id="carousel-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters and Car Listings -->
+    <section class="cars-section" id="cars">
+        <div class="container">
+            <div class="cars-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar">
+                    <h3>Filters</h3>
+                    
+                    <div class="filter-group">
+                        <h4>Brand</h4>
+                        <div id="brand-checkboxes">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Price</h4>
+                        <div class="price-slider">
+                            <input type="range" id="filter-price-min" min="5000" max="100000" value="5000" step="1000">
+                            <input type="range" id="filter-price-max" min="5000" max="100000" value="100000" step="1000">
+                            <div class="price-display">
+                                $<span id="filter-price-display-min">5000</span> - $<span id="filter-price-display-max">100000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Fuel Type</h4>
+                        <div id="fuel-checkboxes">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Year</h4>
+                        <div id="year-checkboxes">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+
+                    <button class="reset-filters" id="reset-filters">Reset Filters</button>
+                </aside>
+
+                <!-- Car Listings -->
+                <div class="cars-content">
+                    <div class="results-header">
+                        <h3 id="results-count">Showing <span id="count">12</span> cars</h3>
+                        <select id="sort-by">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest First</option>
+                            <option value="mileage">Lowest Mileage</option>
+                        </select>
+                    </div>
+
+                    <div class="cars-grid" id="cars-grid">
+                        <!-- Car cards will be generated by JS -->
+                    </div>
+
+                    <div id="no-results" class="no-results" style="display: none;">
+                        <i class="fas fa-search"></i>
+                        <p>No cars found matching your criteria</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <img src="https://ui-avatars.com/api/?name=John+Smith" alt="John Smith" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23ddd%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2240%22 fill=%22%23999%22 text-anchor=%22middle%22 dy=%22.35em%22>JS</text></svg>'" loading="lazy">
+                            <div>
+                                <h4>John Smith</h4>
+                                <p>Verified Buyer</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">"Excellent service! Found my BMW in just 2 days. The inspection was thorough and the seller was professional. Highly recommended!"</p>
+                    <p class="review-date">2 weeks ago</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <img src="https://ui-avatars.com/api/?name=Sarah+Johnson" alt="Sarah Johnson" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23ddd%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2240%22 fill=%22%23999%22 text-anchor=%22middle%22 dy=%22.35em%22>SJ</text></svg>'" loading="lazy">
+                            <div>
+                                <h4>Sarah Johnson</h4>
+                                <p>Verified Buyer</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">"Great experience! The website is easy to use and the filtering options helped me find exactly what I was looking for."</p>
+                    <p class="review-date">1 month ago</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <img src="https://ui-avatars.com/api/?name=Michael+Brown" alt="Michael Brown" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23ddd%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2240%22 fill=%22%23999%22 text-anchor=%22middle%22 dy=%22.35em%22>MB</text></svg>'" loading="lazy">
+                            <div>
+                                <h4>Michael Brown</h4>
+                                <p>Verified Buyer</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">"Great selection of cars and competitive prices. Customer support was helpful throughout the buying process."</p>
+                    <p class="review-date">1 month ago</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>How do I search for a car?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Use our advanced search form at the top of the page. Filter by brand, price, year, and fuel type. You can also use the sidebar filters for more detailed filtering options.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Can I negotiate the price?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Most sellers are open to negotiation. After viewing a car's details, you can contact the seller directly via phone or WhatsApp to discuss pricing.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>What payment methods do you accept?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We accept bank transfers, credit/debit cards, and cash payments. For security, we recommend using bank transfers or cards through our secure payment gateway.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>How do I sell my car on AutoMarket?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Click on "Sell Your Car" in the navigation menu. Fill out the vehicle details, upload photos, set your price, and your listing will go live within 24 hours.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Are the cars inspected?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, all vehicles in our featured section are professionally inspected. Sellers provide detailed service histories and condition reports for your peace of mind.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>What is your return policy?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Most vehicles can be returned within 7 days if there are undisclosed issues. Read the specific listing for details, as policies may vary by seller.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>AutoMarket</h4>
+                    <p>Your trusted online car marketplace. Find your dream car today.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#cars">Browse Cars</a></li>
+                        <li><a href="#sell">Sell Your Car</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@automarket.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Auto Street, Car City, CC 12345</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get exclusive deals and new listings</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 AutoMarket. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
